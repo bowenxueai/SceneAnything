@@ -215,6 +215,7 @@ const seen=x=>{const r=x.getBoundingClientRect(),h=Math.min(r.bottom,innerHeight
 function openHd(v){from=v;const t=v.currentTime||0;document.getElementById('hdt').textContent=v.dataset.t;document.getElementById('hdl').href=v.dataset.hd;
   document.querySelectorAll('.vw video').forEach(x=>{clearTimeout(x._tl);clearTimeout(x._tp);if(!x.paused)x.pause();if(x!==v&&x.getAttribute('src')&&!whole(x)){x.removeAttribute('src');x.load();}});
   box.hidden=false;document.documentElement.style.overflow='hidden';
+  big.onerror=()=>{if(box.hidden||!from)return;const s=from.currentSrc||from.dataset.src;if(s&&big.getAttribute('src')!==s){big.src=s;const q=big.play();if(q&&q.catch)q.catch(()=>{});}};
   big.src=v.dataset.hd;big.addEventListener('loadedmetadata',()=>{try{big.currentTime=Math.min(t,Math.max(0,big.duration-0.1));}catch(e){}},{once:true});const p=big.play();if(p&&p.catch)p.catch(()=>{});}
 function closeHd(){if(box.hidden)return;big.pause();big.removeAttribute('src');big.load();box.hidden=true;document.documentElement.style.overflow='';from=null;
   document.querySelectorAll('.vw video').forEach(x=>{const f=seen(x);if(f>=0.4){ensure(x,true);const p=x.play();if(p&&p.catch)p.catch(()=>{});}else if(f>0){ensure(x,false);}});}
